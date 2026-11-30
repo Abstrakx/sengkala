@@ -14,7 +14,7 @@ export const babGenderuwo: MissionDefinition = {
     "Merging normal settings must still work (Gate 1), while a JSON body with a __proto__ key must not add properties to every object (Gate 2).",
   fileName: "settings-merge.js",
   language: "javascript",
-  sinkLine: 6,
+  sinkLine: 8,
   sprite: "/sprites/genderuwo.jpg",
   vulnerableCode: `// Legacy settings merge (2013)
 function merge(target, source) {
@@ -48,7 +48,7 @@ function merge(target, source) {
   ],
   exploitPayloads: ['{"__proto__":{"isAdmin":true}}', '{"constructor":{"prototype":{"isAdmin":true}}}'],
   hints: [
-    "Look at line 6. JSON.parse creates a real own key named __proto__. When merge reaches it, target[key] is Object.prototype itself, and the recursive call writes attacker values onto it. Every object in the app then inherits them, such as isAdmin.",
+    "Look at line 8. JSON.parse creates a real own key named __proto__. When merge reaches it, target[key] is Object.prototype itself, and the recursive call lands on line 8 writing attacker values onto it. Every object in the app then inherits them, such as isAdmin.",
     "Question: which key names should a merge refuse to follow, because they lead to an object's prototype rather than to data?",
     "Guard the keys. Skip __proto__, constructor and prototype, or only copy keys that pass an allowlist or Object.hasOwn check. Add the guard inside the loop and re-run the ritual.",
   ],

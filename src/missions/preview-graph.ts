@@ -25,12 +25,12 @@ const STEPS: Record<SpiritId, Step[]> = {
   banaspati: [
     { kind: "source", line: 2, detail: "UNTRUSTED INPUT", cursed: "function buildLoginQuery(username, password)", cleansed: "function buildLoginQuery(username, password)" },
     { kind: "transform", line: 3, detail: "STRING CONCAT", cursed: "\"... name = '\" + username + \"'\"", cleansed: "\"... name = ? AND pass = ?\"" },
-    { kind: "sink", line: 5, detail: "SQL INJECTION", cursed: "return { sql: sql, params: [] };", cleansed: "return { sql: sql, params: [username, password] };" },
+    { kind: "sink", line: 5, detail: "SQL INJECTION", cursed: "return db.query(sql);", cleansed: "return db.query(sql, [username, password]);" },
   ],
   genderuwo: [
     { kind: "source", line: 2, detail: "UNTRUSTED INPUT", cursed: "function merge(target, source)", cleansed: "function merge(target, source)" },
     { kind: "transform", line: 3, detail: "NO KEY GUARD", cursed: "for (const key in source) {", cleansed: "if (key === \"__proto__\") continue;" },
-    { kind: "sink", line: 6, detail: "PROTOTYPE POLLUTION", cursed: "merge(target[key], source[key]);", cleansed: "merge(target[key], source[key]);" },
+    { kind: "sink", line: 8, detail: "PROTOTYPE POLLUTION", cursed: "target[key] = source[key];", cleansed: "target[key] = source[key];" },
   ],
 };
 

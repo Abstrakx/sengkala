@@ -14,19 +14,19 @@ export const babBanaspati: MissionDefinition = {
     "A real user and password must still build a working lookup (Gate 1), while a payload like ' OR 1=1 -- must never change the shape of the query (Gate 2).",
   fileName: "login-query.js",
   language: "javascript",
-  sinkLine: 3,
+  sinkLine: 5,
   sprite: "/sprites/banaspati.jpg",
   vulnerableCode: `// Legacy login query (2011)
-function buildLoginQuery(username, password) {
+function login(db, username, password) {
   const sql = "SELECT * FROM users WHERE name = '" + username +
     "' AND pass = '" + password + "'";
-  return { sql: sql, params: [] };
+  return db.query(sql);
 }
 `,
   referencePatch: `// Legacy login query (2011)
-function buildLoginQuery(username, password) {
+function login(db, username, password) {
   const sql = "SELECT * FROM users WHERE name = ? AND pass = ?";
-  return { sql: sql, params: [username, password] };
+  return db.query(sql, [username, password]);
 }
 `,
   functionalCases: [
@@ -36,7 +36,7 @@ function buildLoginQuery(username, password) {
   hints: [
     "Look at line 3. username and password are glued into the SQL text with +. A quote character in the input closes the string early, and whatever follows is read by the database as SQL, such as OR 1=1.",
     "Question: how can the database receive the query shape and the user values separately, so values can never be read as SQL?",
-    "Use a parameterized query. Put placeholders in the SQL text and pass the values in params. Rewrite the sql line, then re-run the ritual.",
+    "Use a parameterized query. Put placeholders in the SQL text and pass the values as a separate parameters argument to db.query. Rewrite the query, then re-run the ritual.",
   ],
   postmortem: {
     title: "WHY YOUR PATCH STOPPED THE BANASPATI EXPLOIT",

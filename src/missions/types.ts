@@ -1,8 +1,10 @@
 // 🟢 [PLUMBING / TS HELPERS / TESTS]
-// Kontrak tipe bersama untuk scanner, harness Ruwatan, dan UI.
+// Kontrak tipe untuk misi dan view-model UI. Tipe scanner ada di src/lib/scanner/types.ts.
 
-/** Spirit identifiers, one per curated Kitab Primbon curse. */
-export type SpiritId = "tuyul" | "santet" | "banaspati" | "genderuwo";
+import type { CurseKind } from "@/lib/scanner/types";
+
+/** Spirit identifiers, one per curated Kitab Primbon curse (same as scanner `CurseKind`). */
+export type SpiritId = CurseKind;
 
 export type Difficulty = "novice" | "adept" | "master";
 export type NodeKind = "source" | "transform" | "sink";
