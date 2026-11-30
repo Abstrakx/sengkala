@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Palette from DESIGN.md plus the tint shades used in the Figma mock (node 340). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: #0e0d0c;
+  --color-ebony: #181614;
+  --color-ebony-deep: #141210;
+  --color-ebony-raised: #221e1a;
+  --color-bronze: #2d2824;
+  --color-bronze-bright: #3a3229;
+  --color-bronze-input: #4d443b;
+  --color-bronze-ghost: #6e675e;
+  --color-parchment: #f2ece1;
+  --color-sandstone: #a89f91;
+  --color-sandstone-dim: #8c8275;
+  --color-crimson: #c83e2b;
+  --color-crimson-light: #f07b6a;
+  --color-crimson-wash: #2a1411;
+  --color-brass: #c99a49;
+  --color-brass-light: #e8c37b;
+  --color-brass-wash: #2a2215;
+  --color-jade: #3b8c6e;
+  --color-jade-light: #6ad1aa;
+  --color-jade-wash: #12261f;
+  --font-mono: var(--font-jetbrains), Consolas, ui-monospace, monospace;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background: var(--color-obsidian);
+  color: var(--color-parchment);
+  font-family: var(--font-sans);
+}
+
+/* Every UI surface is razor sharp, no soft corners anywhere. */
+*,
+*::before,
+*::after {
+  border-radius: 0;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+.batik-trim {
+  height: 20px;
+  background-image: url("/sprites/batik-kawung-trim.jpg");
+  background-repeat: repeat-x;
+  background-size: auto 20px;
+  image-rendering: pixelated;
+}
+
+/* Keyboard focus ring required by the design system. */
+:focus-visible {
+  outline: 2px solid #c99a49;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Monaco: crimson band on the cursed sink line. */
+.sink-line {
+  background: rgba(200, 62, 43, 0.22);
+  border-left: 3px solid #c83e2b;
+}
+
+/* xyflow: remove default chrome so the Rajah canvas matches the altar panel. */
+.react-flow__attribution {
+  display: none;
+}
+
+/* Stepped retro pixel motion utilities (no smooth SaaS floating). */
+@keyframes sengkala-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sengkala-shake {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes sengkala-banish {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  40% {
+    opacity: 0.85;
+    transform: scale(1.04);
+    filter: brightness(1.8) sepia(1) hue-rotate(105deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-10px);
+    filter: brightness(2) sepia(1) hue-rotate(105deg);
+  }
+}
+
+.animate-pixel-bob {
+  animation: sengkala-bob 0.9s steps(2, end) infinite;
+}
+
+.animate-pixel-shake {
+  animation: sengkala-shake 0.28s steps(4, end) 2;
+}
+
+.animate-pixel-banish {
+  animation: sengkala-banish 0.7s steps(5, end) forwards;
 }
