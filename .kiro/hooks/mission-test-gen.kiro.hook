@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Mission Exploit & Functional Test Generator",
+  "description": "Automatically generates or updates Vitest dual-gate regression tests whenever a Kitab Primbon mission fixture is created or modified.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/lib/ruwatan/fixtures/*.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A Kitab Primbon mission fixture in src/lib/ruwatan/fixtures/ was created or updated. Inspect the fixture and ensure tests/ruwatan/ verifies: (1) the unmodified vulnerable baseline passes Gate 1 and fails Gate 2, (2) empty or deleted code fails Gate 1 with 'no-functional-code', and (3) the referencePatch passes both Gate 1 and Gate 2. Run `npm test` to confirm all tests pass."
+  }
+}
