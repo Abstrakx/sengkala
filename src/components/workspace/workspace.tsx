@@ -88,7 +88,7 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
             <Sprite src="/sprites/pedupaan-kemenyan.jpg" alt="" size={20} />
             SENGKALA AKTIF: LINE {mission.sinkLine}
           </span>
-          <Link href="/" className={buttonClass("ghost", "sm")}>
+          <Link href="/primbon" className={buttonClass("ghost", "sm")}>
             [ &lt; PRIMBON ]
           </Link>
           <button

@@ -107,7 +107,7 @@ export function Postmortem({ mission }: { mission: MissionDefinition }) {
                 [ NEXT: BAB {String(next.chapter).padStart(2, "0")} {next.id.toUpperCase()} ]
               </Link>
             ) : null}
-            <Link href="/" className={`${buttonClass("ghost")} ${next ? "" : "flex-1"}`}>
+            <Link href="/primbon" className={`${buttonClass("ghost")} ${next ? "" : "flex-1"}`}>
               [ BACK TO PRIMBON ]
             </Link>
           </div>
