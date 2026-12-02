@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { SummonPanel } from "@/components/summon/summon-panel";
+import { SummonWorkbench } from "@/components/summon/summon-workbench";
 import { Sprite } from "@/components/ui/sprite";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
@@ -7,7 +7,7 @@ type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 /** Reads `?url=` at request time, so it must sit inside Suspense (Cache Components). */
 async function SummonForm({ searchParams }: { searchParams: SearchParams }) {
   const { url } = await searchParams;
-  return <SummonPanel initialUrl={typeof url === "string" ? url : ""} />;
+  return <SummonWorkbench initialUrl={typeof url === "string" ? url : ""} />;
 }
 
 /** Screen 02: Summon Mode (GitHub URL and raw snippet). */
