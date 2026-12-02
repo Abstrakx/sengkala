@@ -30,8 +30,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: keep every real env file out of git (.env, .env.local, ...), but allow the template
 .env*
+!.env.example
 
 # vercel
 .vercel
