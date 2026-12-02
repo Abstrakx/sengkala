@@ -12,7 +12,11 @@ import type { ScanResult } from "./types";
 // Analisis statis murni: tidak ada eval, new Function, vm, atau child_process. Tidak pernah melempar error,
 // jadi bug di satu rule tidak bisa membuat UI misi crash.
 
-const RULES: readonly Rule[] = [detectTuyul, detectSantet, detectBanaspati, detectGenderuwo];
+// 🟢 [PLUMBING] Daftar rule dibangun saat scan() dipanggil (bukan saat load modul) agar vi.mock/vi.spyOn
+// pada modul rule tetap berlaku di test.
+function getRules(): readonly Rule[] {
+  return [detectTuyul, detectSantet, detectBanaspati, detectGenderuwo];
+}
 
 function emptyResult(warning: ScanResult["warning"]): ScanResult {
   return { graph: { nodes: [], edges: [] }, findings: [], warning };
@@ -30,7 +34,7 @@ export function scan(sourceCode: string): ScanResult {
 
   try {
     const defUse = trace(parsed.ast, sourceCode);
-    const hits = RULES.flatMap((rule) => rule(defUse));
+    const hits = getRules().flatMap((rule) => rule(defUse));
     const { graph, findings } = buildGraph(defUse, hits);
     return { graph, findings, warning: null };
   } catch {

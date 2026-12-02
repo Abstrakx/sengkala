@@ -1,4 +1,4 @@
-import traverse, { type Binding, type NodePath } from "@babel/traverse";
+import traverseModule, { type Binding, type NodePath } from "@babel/traverse";
 import type { BabelNode, DefUseGraph, DefUseNode, NodeOf, SinkCall, SinkType } from "./internal";
 import type { ParsedFile } from "./parse";
 
@@ -6,6 +6,14 @@ import type { ParsedFile } from "./parse";
 // Satu pass @babel/traverse membangun graf def-use: deklarasi/assignment menjadi node,
 // referensi variabel menjadi edge ke deklarasinya. Sink berbahaya (dan pasangan amannya)
 // dicatat agar rule bisa menelusuri jalur source -> sink. Hanya membaca AST, tidak pernah mengeksekusi.
+
+// 🟢 [PLUMBING / TS HELPERS / TESTS]
+// Interop default-export @babel/traverse: ESM native (Vitest/Next 16) memberi fungsi langsung,
+// tetapi bundler/CJS interop bisa membungkusnya sebagai `{ default: fn }`. Tanpa unwrap, traverse()
+// akan melempar "not a function" dan scan() diam-diam jatuh ke "Internal analysis error".
+type TraverseFn = typeof traverseModule;
+const traverse: TraverseFn =
+  typeof traverseModule === "function" ? traverseModule : (traverseModule as unknown as { default: TraverseFn }).default;
 
 const SKIP_KEYS = new Set(["loc", "start", "end", "range", "extra", "leadingComments", "trailingComments", "innerComments"]);
 const QUERY_METHODS = new Set(["query", "execute", "exec", "run", "all", "get", "prepare", "raw", "any", "one", "many", "none"]);
@@ -96,7 +104,14 @@ function isStringPiece(node: BabelNode): boolean {
   return isLiteralExpr(node);
 }
 
-/** Build the def-use graph for one parsed file. Pure and deterministic. */
+/**
+ * Build the def-use graph for one parsed file in a single @babel/traverse pass.
+ *
+ * Alur: deklarasi/assignment -> node, referensi/argumen call -> edge ke deklarasi,
+ * lalu sink html/eval/sql/merge-assign dicatat di `sinkCalls`. Literal ditandai `isLiteral`.
+ * Id deterministik (`n<counter>` mengikuti urutan traversal AST), tanpa Math.random/Date.now,
+ * `lineNumber` 1-indexed dari `node.loc.start.line`. Hanya membaca AST, tidak pernah mengeksekusi kode.
+ */
 export function trace(ast: ParsedFile, sourceCode: string): DefUseGraph {
   const nodes = new Map<string, DefUseNode>();
   const edges: DefUseGraph["edges"] = [];
@@ -368,18 +383,20 @@ export function trace(ast: ParsedFile, sourceCode: string): DefUseGraph {
    * or an allowlist lookup (ALLOWED.includes(key), allowed.has(key)).
    * Object.hasOwn alone is not enough, because JSON.parse creates "__proto__" as an own key.
    */
-  function isGuardTest(test: BabelNode, key: string): boolean {
+  function isGuardTest(test: BabelNode, key: string, srcName: string): boolean {
     if (!someNode(test, (n) => n.type === "Identifier" && n.name === key)) return false;
     const blocklist = someNode(test, (n) => n.type === "StringLiteral" && DANGEROUS_KEYS.has(n.value));
-    const allowlist = someNode(
-      test,
-      (n) =>
-        n.type === "CallExpression" &&
-        (n.callee.type === "MemberExpression" || n.callee.type === "OptionalMemberExpression") &&
-        n.callee.property.type === "Identifier" &&
-        (n.callee.property.name === "includes" || n.callee.property.name === "has") &&
-        n.arguments.some((a) => a.type === "Identifier" && a.name === key),
-    );
+    const allowlist = someNode(test, (n) => {
+      if (n.type !== "CallExpression") return false;
+      if (n.callee.type !== "MemberExpression" && n.callee.type !== "OptionalMemberExpression") return false;
+      if (n.callee.property.type !== "Identifier") return false;
+      const method = n.callee.property.name;
+      if (!n.arguments.some((a) => a.type === "Identifier" && a.name === key)) return false;
+      if (method === "includes" || method === "has") return true;
+      // Object.hasOwn(ALLOWED, key) is an allowlist only when it does not probe the untrusted source itself.
+      const first = n.arguments[0];
+      return method === "hasOwn" && !(first?.type === "Identifier" && first.name === srcName);
+    });
     return blocklist || allowlist;
   }
 
@@ -431,7 +448,7 @@ export function trace(ast: ParsedFile, sourceCode: string): DefUseGraph {
 
     const sinkStart = found.node.start ?? 0;
     const guarded = guards.some((g) => {
-      if (!isGuardTest(g.node.test, key)) return false;
+      if (!isGuardTest(g.node.test, key, srcName)) return false;
       const wrapsSink = found.findParent((p) => p.node === g.node) !== null;
       const exitsBefore = (g.node.start ?? 0) < sinkStart && hasEarlyExit(g.node.consequent);
       return wrapsSink || exitsBefore;
