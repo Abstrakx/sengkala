@@ -8,8 +8,11 @@ import { RajahGraph } from "@/components/rajah/rajah-graph";
 import { buttonClass } from "@/components/ui/button";
 import { DiffView } from "@/components/ui/diff-view";
 import { Sprite } from "@/components/ui/sprite";
+import { RuwatanPanel } from "@/components/ruwatan/ruwatan-panel";
+import { getMissionFixture } from "@/lib/ruwatan/fixtures";
+import { toFlowGraph } from "@/components/rajah/to-flow";
 import { diffLines, trimContext } from "@/lib/diff";
-import { previewGraph } from "@/missions/preview-graph";
+import { scan } from "@/lib/scanner";
 import type { MissionDefinition } from "@/missions/types";
 
 type CodeEditor = Parameters<OnMount>[0];
@@ -36,12 +39,19 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
   const [showDiff, setShowDiff] = useState(false);
   const editorRef = useRef<CodeEditor | null>(null);
 
-  const graph = useMemo(() => previewGraph(mission.id, "cursed"), [mission.id]);
+  // 🟡 [CORE LOGIC - ENGINE & PEDAGOGY]
+  // Rajah dipindai ulang dari kode di editor setiap perubahan (scan() murni, statis, jauh di bawah 50ms),
+  // jadi graf merah berubah hijau giok begitu patch learner benar-benar menutup jalur source -> sink.
+  const scanned = useMemo(() => scan(code), [code]);
+  const graph = useMemo(() => toFlowGraph(scanned.graph, mission.id), [scanned, mission.id]);
+  const cursedPaths = scanned.findings.length;
+  const cleansed = !scanned.warning && cursedPaths === 0 && graph.nodes.length > 0;
   const diff = useMemo(
     () => trimContext(diffLines(mission.vulnerableCode, code), 1),
     [mission.vulnerableCode, code],
   );
   const changed = code !== mission.vulnerableCode;
+  const fixture = getMissionFixture(mission.id);
 
   const jumpToLine = useCallback((line: number) => {
     const editor = editorRef.current;
@@ -119,12 +129,45 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
             </div>
           </div>
 
-          <section aria-label="Rajah taint map" className="flex min-h-[420px] flex-1 flex-col border border-bronze-bright bg-ebony-deep">
-            <h2 className="border-b border-bronze p-3 font-mono text-[11px] font-bold tracking-wide text-brass">
-              RAJAH TAINT MAP | 1 CURSED PATH
+          <section
+            aria-label="Rajah taint map"
+            className={`flex min-h-[420px] flex-1 flex-col border bg-ebony-deep ${
+              cleansed ? "border-jade" : "border-bronze-bright"
+            }`}
+          >
+            <h2
+              aria-live="polite"
+              className={`border-b p-3 font-mono text-[11px] font-bold tracking-wide ${
+                cleansed
+                  ? "border-jade text-jade-light"
+                  : scanned.warning
+                    ? "border-bronze text-crimson-light"
+                    : "border-bronze text-brass"
+              }`}
+            >
+              {scanned.warning
+                ? "RAJAH TAINT MAP | SYNTAX ERROR"
+                : cursedPaths > 0
+                  ? `RAJAH TAINT MAP | ${cursedPaths} CURSED PATH${cursedPaths === 1 ? "" : "S"}`
+                  : cleansed
+                    ? "RAJAH TAINT MAP | CLEANSED (0 CURSED PATHS)"
+                    : "RAJAH TAINT MAP | NO TAINT PATH FOUND"}
             </h2>
             <div className="min-h-0 flex-1">
-              <RajahGraph graph={graph} onJumpToLine={jumpToLine} />
+              {scanned.warning ? (
+                <p role="alert" className="m-3 border border-crimson bg-crimson-wash p-3 font-mono text-[11px] leading-5 text-crimson-light">
+                  Line {scanned.warning.line}, column {scanned.warning.column}: {scanned.warning.message}
+                  <br />
+                  Fix the syntax and the Rajah will be drawn again.
+                </p>
+              ) : graph.nodes.length === 0 ? (
+                <p className="m-3 border border-bronze-bright p-3 font-mono text-[11px] leading-5 text-sandstone">
+                  No source-to-sink path in this code. If the vulnerable code was deleted instead of guarded, the
+                  Ruwatan gates will still fail.
+                </p>
+              ) : (
+                <RajahGraph graph={graph} onJumpToLine={jumpToLine} />
+              )}
             </div>
           </section>
 
@@ -179,32 +222,23 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
             ) : null}
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center gap-3 border-t border-bronze bg-ebony-deep p-3">
-            <div className="flex min-w-[150px] flex-col border border-bronze-bright p-2 font-mono text-[10px]">
-              <span className="font-bold text-sandstone">GATE 1: FUNCTIONAL CHECK</span>
-              <span className="text-sandstone-dim">[PENDING] Normal input untested</span>
-            </div>
-            <div className="flex min-w-[150px] flex-col border border-bronze-bright p-2 font-mono text-[10px]">
-              <span className="font-bold text-sandstone">GATE 2: EXPLOIT PAYLOAD</span>
-              <span className="text-sandstone-dim">[PENDING] Payloads not fired</span>
-            </div>
-            <button
-              type="button"
-              disabled
-              title="The live sandbox harness is built in the Ruwatan phase"
-              className={`${buttonClass("brass")} ml-auto`}
-            >
-              [ PERFORM RUWATAN (CTRL+ENTER) ]
-            </button>
+          <div className="flex shrink-0 justify-end border-t border-bronze bg-ebony-deep px-3 pt-3">
             <button
               type="button"
               onClick={() => setShowDiff((v) => !v)}
               aria-pressed={showDiff}
-              className={buttonClass("ghost")}
+              className={buttonClass("ghost", "sm")}
             >
               {showDiff ? "[ HIDE DIFF ]" : "[ VIEW DIFF ]"}
             </button>
           </div>
+          {fixture ? (
+            <RuwatanPanel fixture={fixture} learnerCode={code} />
+          ) : (
+            <p className="shrink-0 bg-ebony-deep p-3 font-mono text-[11px] text-sandstone">
+              No Ruwatan fixture is available for this curse yet.
+            </p>
+          )}
         </section>
 
         {/* Right: mentor and console */}
@@ -219,7 +253,7 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
 > [GATE 1] ${mission.functionalCases.length} functional case(s) queued
 > [GATE 2] ${mission.exploitPayloads.length} exploit payload(s) queued
 > Sandbox: iframe allow-scripts, no same-origin, 1500ms guard
-> Status: waiting for the Ruwatan harness`}
+> Status: ready, press PERFORM RUWATAN`}
             </pre>
           </section>
         </aside>

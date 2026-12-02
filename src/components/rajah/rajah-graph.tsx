@@ -78,6 +78,8 @@ export function RajahGraph({ graph, onJumpToLine }: RajahGraphProps) {
   return (
     <JumpContext.Provider value={onJumpToLine}>
       <ReactFlow
+        // fitView only runs on mount, so remount when the layout changes (node set or positions).
+        key={graph.nodes.map((n) => `${n.id}@${n.position.x},${n.position.y}`).join("|")}
         nodes={graph.nodes}
         edges={edges}
         nodeTypes={nodeTypes}
