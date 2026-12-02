@@ -1,0 +1,896 @@
+{
+  "pbtResults": {
+    "2.3 Write property test for identical-source diff": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159471809
+    },
+    "2.2 Write property test for diff/patch round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159486811
+    },
+    "3.6 Write property test for timeout failure": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159561312
+    },
+    "3.5 Write property test for fresh frame and token per run": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159569553
+    },
+    "3.3 Write property test for run-token filtering": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159739326
+    },
+    "6.2 Write property test for AST sink check outcome": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159810155
+    },
+    "3.7 Write property test for on-time response": {
+      "status": "passed",
+      "lastRunTimestamp": 1796159822887
+    },
+    "5.5 Write property test for uncaught errors": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160016305
+    },
+    "5.3 Write property test for per-case matching": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160016997
+    },
+    "5.4 Write property test for functionally-empty code": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160017917
+    },
+    "9.2 Write property test for receipt JSON round-trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160116434
+    },
+    "7.3 Write property test for marker observation": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160196038
+    },
+    "7.2 Write property test for exactly-once payload execution": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160208383
+    },
+    "7.4 Write property test for the Gate 2 AND rule": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160217448
+    },
+    "10.3 Write property test for Gate 1 failure skipping Gate 2": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160653977
+    },
+    "10.2 Write property test for Gate 1 before Gate 2 ordering": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160674131
+    },
+    "10.5 Write property test for receipt gating": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160683997
+    },
+    "10.7 Write property test for Static Ritual mode": {
+      "status": "passed",
+      "lastRunTimestamp": 1796160760085
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `src/lib/ruwatan/types.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159032795
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159048576
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159303657
+      }
+    ],
+    "1.2 Add `fast-check` as a dev dependency and prepare the test environment": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159032916
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159049007
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159304096
+      }
+    ],
+    "2.1 Implement `src/lib/ruwatan/diff.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033098
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159315011
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159406434
+      }
+    ],
+    "2.2 Write property test for diff/patch round-trip": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033184
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159420813
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159501536
+      }
+    ],
+    "2.3 Write property test for identical-source diff": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033260
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159421327
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159502055
+      }
+    ],
+    "2.4 Write unit tests for `buildDiff`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033336
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159421907
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159502571
+      }
+    ],
+    "3.1 Implement `src/lib/ruwatan/sandbox.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033429
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159315820
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159406096
+      }
+    ],
+    "3.2 Write property test for foreign-source messages": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033517
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159509292
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159758129
+      }
+    ],
+    "3.3 Write property test for run-token filtering": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033592
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159509439
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159757607
+      }
+    ],
+    "3.4 Write property test for frame removal": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033679
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159509753
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159755697
+      }
+    ],
+    "3.5 Write property test for fresh frame and token per run": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033763
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159510253
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159756227
+      }
+    ],
+    "3.6 Write property test for timeout failure": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033843
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159510883
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159757033
+      }
+    ],
+    "3.7 Write property test for on-time response": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033917
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159764448
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159864659
+      }
+    ],
+    "3.8 Write unit tests for sandbox attributes and messaging": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159033992
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159765250
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159863878
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034071
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159877764
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159953612
+      }
+    ],
+    "5.1 Implement `src/lib/ruwatan/gate1.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034143
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159420131
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159500205
+      }
+    ],
+    "5.2 Write property test for exactly-once Benign_Case execution": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034230
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159767515
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159863033
+      }
+    ],
+    "5.3 Write property test for per-case matching": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034317
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159960663
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160036053
+      }
+    ],
+    "5.4 Write property test for functionally-empty code": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034400
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159961413
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160036594
+      }
+    ],
+    "5.5 Write property test for uncaught errors": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034477
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159962009
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160037397
+      }
+    ],
+    "5.6 Write unit tests for Gate 1": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034566
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159962594
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160038021
+      }
+    ],
+    "6.1 Implement `src/lib/ruwatan/astSinkCheck.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034642
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159316224
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159405282
+      }
+    ],
+    "6.2 Write property test for AST sink check outcome": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034717
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159766028
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159865334
+      }
+    ],
+    "6.3 Write unit tests for guard detection": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034801
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159766834
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159862242
+      }
+    ],
+    "7.1 Implement `src/lib/ruwatan/gate2.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034865
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159959837
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160035695
+      }
+    ],
+    "7.2 Write property test for exactly-once payload execution": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159034954
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160136958
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160231427
+      }
+    ],
+    "7.3 Write property test for marker observation": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035015
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160137772
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160232146
+      }
+    ],
+    "7.4 Write property test for the Gate 2 AND rule": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035084
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160138353
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160232682
+      }
+    ],
+    "8. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035152
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160238506
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160334191
+      }
+    ],
+    "9.1 Implement `src/lib/ruwatan/receipt.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035268
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159420230
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159500707
+      }
+    ],
+    "9.2 Write property test for receipt JSON round-trip": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035377
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160050772
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160130745
+      }
+    ],
+    "9.3 Write unit tests for receipt fields": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035468
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160051021
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160131232
+      }
+    ],
+    "10.1 Implement `src/lib/ruwatan/index.ts`": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035570
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160340152
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160599559
+      }
+    ],
+    "10.2 Write property test for Gate 1 before Gate 2 ordering": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035649
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160605933
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160701286
+      }
+    ],
+    "10.3 Write property test for Gate 1 failure skipping Gate 2": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035743
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160606683
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160702092
+      }
+    ],
+    "10.4 Write property test for Diff_View production": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035819
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160607250
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160702937
+      }
+    ],
+    "10.5 Write property test for receipt gating": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159035987
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160608165
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160703471
+      }
+    ],
+    "10.6 Write property test for determinism": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036067
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160608559
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160704127
+      }
+    ],
+    "10.7 Write property test for Static Ritual mode": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036144
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160710438
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160932648
+      }
+    ],
+    "11.1 Create `src/lib/ruwatan/fixtures/` with 1 to 3 fixtures per curse": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036229
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160340857
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160599825
+      }
+    ],
+    "11.2 Write integration tests for the reference patch and vulnerable baseline": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036311
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160711241
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160932894
+      }
+    ],
+    "12.1 Implement the `[ PERFORM RUWATAN ]` panel component": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036398
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160711777
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160933337
+      }
+    ],
+    "12.2 Write component tests for UI states": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036481
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160939390
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796161052133
+      }
+    ],
+    "13. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159036563
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796161052840
+      },
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796161189593
+      }
+    ],
+    "1. Set up module structure, types, and test tooling": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159304207
+      }
+    ],
+    "2. Implement the Diff Engine": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159502682
+      }
+    ],
+    "3. Implement the Sandbox Runner": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159864737
+      }
+    ],
+    "6. Implement the AST Sink Check": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796159865462
+      }
+    ],
+    "5. Implement Gate 1 (Functional Check)": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160038119
+      }
+    ],
+    "9. Implement the Receipt Builder": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160131309
+      }
+    ],
+    "7. Implement Gate 2 (Exploit Check)": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160232819
+      }
+    ],
+    "10. Implement the `runRuwatan()` orchestrator": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160932794
+      }
+    ],
+    "11. Add curated Mission_Fixtures and integration tests": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796160932984
+      }
+    ],
+    "12. Build the Ruwatan UI panel": [
+      {
+        "executionId": "2146734b-c226-4696-9d22-eef252759cef",
+        "chatSessionId": "sess_fed4cb0c-19dd-4ad2-ba90-ed96c1cd1636",
+        "timestamp": 1796161052244
+      }
+    ]
+  }
+}
