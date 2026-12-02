@@ -46,15 +46,13 @@ export function BestiaryGrid() {
         {BESTIARY.map((entry) => (
           <li
             key={entry.id}
-            className={`flex flex-col gap-5 border-2 bg-ebony p-5 sm:flex-row ${
-              entry.id === "genderuwo" ? "border-brass" : "border-crimson"
-            }`}
+            className="flex flex-col gap-5 border-2 border-bronze-bright bg-ebony p-5 sm:flex-row"
           >
             <div className="flex h-[190px] w-[190px] shrink-0 items-center justify-center bg-obsidian">
               <Sprite src={`/sprites/${entry.id}.jpg`} alt={`${entry.id} sprite`} size={190} className="h-full w-full" />
             </div>
             <div className="flex min-w-0 flex-1 flex-col">
-              <p className="font-mono text-[11px] font-bold text-crimson-light">
+              <p className="font-mono text-[11px] font-bold text-brass">
                 BAB {String(entry.chapter).padStart(2, "0")} | {entry.tag}
               </p>
               <h3 className="mt-2 font-mono text-xl font-bold">{entry.title}</h3>
@@ -67,7 +65,7 @@ export function BestiaryGrid() {
                 type="button"
                 onClick={() => open(entry)}
                 aria-haspopup="dialog"
-                className={`${buttonClass(entry.id === "tuyul" ? "crimson" : "outline", "sm")} mt-4 self-start`}
+                className={`${buttonClass("outline", "sm")} mt-4 self-start`}
               >
                 {entry.watchCta}
               </button>

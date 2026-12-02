@@ -60,7 +60,7 @@ export function MissionGrid() {
               href={done ? `/mission/${mission.id}/postmortem` : `/mission/${mission.id}`}
               className={`${buttonClass(done ? "jade" : state === "active" ? "crimson" : "outline")} mt-5 h-11 w-full`}
             >
-              {done ? "[ VIEW POSTMORTEM ]" : "[ MULAI RUWATAN ]"}
+              {done ? "[ VIEW POSTMORTEM ]" : "[ BEGIN RUWATAN ]"}
             </Link>
           </li>
         );

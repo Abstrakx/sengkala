@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Javanese } from "next/font/google";
 import "./globals.css";
 
 const jetbrains = JetBrains_Mono({
@@ -12,6 +12,12 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
+const javanese = Noto_Sans_Javanese({
+  variable: "--font-noto-javanese",
+  subsets: ["javanese"],
+  weight: ["400", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Sengkala | Javanese Security Sandbox",
   description:
@@ -22,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${jetbrains.variable} ${inter.variable} h-full antialiased`}
+      className={`${jetbrains.variable} ${inter.variable} ${javanese.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning

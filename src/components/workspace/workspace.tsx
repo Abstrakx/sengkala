@@ -88,15 +88,21 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
 
   return (
     <div className="flex min-h-screen flex-col xl:h-screen">
-      <header className="flex h-12 shrink-0 flex-wrap items-center gap-4 border-b border-bronze bg-ebony-deep px-6">
+      <header className="flex min-h-12 shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-bronze bg-ebony-deep px-4 py-2 sm:px-6">
         <Sprite src="/sprites/ruwatan-seal.jpg" alt="Ruwatan seal" size={32} />
         <p className="font-mono text-xs font-bold">
           SENGKALA / BAB {String(mission.chapter).padStart(2, "0")}: {mission.title.toUpperCase()}
         </p>
-        <div className="ml-auto flex items-center gap-3">
-          <span className="flex h-8 items-center gap-2 border border-crimson bg-crimson-wash px-3 font-mono text-[11px] font-bold text-crimson-light">
+        <div className="ml-auto flex flex-wrap items-center gap-3">
+          <span
+            className={`flex h-8 items-center gap-2 border px-3 font-mono text-[11px] font-bold ${
+              cleansed
+                ? "border-jade bg-jade-wash text-jade-light"
+                : "border-crimson bg-crimson-wash text-crimson-light"
+            }`}
+          >
             <Sprite src="/sprites/pedupaan-kemenyan.jpg" alt="" size={20} />
-            SENGKALA AKTIF: LINE {mission.sinkLine}
+            {cleansed ? "SENGKALA CLEANSED" : `SENGKALA AKTIF: LINE ${mission.sinkLine}`}
           </span>
           <Link href="/primbon" className={buttonClass("ghost", "sm")}>
             [ &lt; PRIMBON ]
@@ -116,16 +122,24 @@ export function Workspace({ mission }: { mission: MissionDefinition }) {
       <div className="grid min-h-0 flex-1 grid-cols-1 xl:grid-cols-[340px_minmax(0,1fr)_380px]">
         {/* Left: spirit, Rajah graph, objective */}
         <aside className="flex min-h-0 flex-col gap-3 border-r border-bronze p-4">
-          <div className="flex items-center gap-3 border-2 border-crimson bg-ebony p-3">
+          <div
+            className={`flex items-center gap-3 border-2 bg-ebony p-3 ${
+              cleansed ? "border-jade" : "border-crimson"
+            }`}
+          >
             <Sprite src={mission.sprite} alt={`${mission.epithet} sprite`} size={56} className="h-14 w-14 shrink-0" />
             <div>
-              <p className="font-mono text-[10px] font-bold text-crimson-light">
-                ACTIVE SPIRIT | {mission.cwe}
+              <p className={`font-mono text-[10px] font-bold ${cleansed ? "text-jade-light" : "text-crimson-light"}`}>
+                {cleansed ? "CLEANSED SPIRIT" : "ACTIVE SPIRIT"} | {mission.cwe}
               </p>
               <h1 className="font-mono text-base font-bold">
                 {mission.id.toUpperCase()} ({mission.epithet.toUpperCase()})
               </h1>
-              <p className="text-[11px] text-sandstone">Patch the sink on line {mission.sinkLine} to perform Ruwatan.</p>
+              <p className="text-[11px] text-sandstone">
+                {cleansed
+                  ? "Sink neutralized. Run Perform Ruwatan to verify both gates."
+                  : `Patch the sink on line ${mission.sinkLine} to perform Ruwatan.`}
+              </p>
             </div>
           </div>
 

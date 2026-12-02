@@ -37,7 +37,7 @@ export function LedgerList() {
                 href={done ? `/mission/${mission.id}/postmortem` : `/mission/${mission.id}`}
                 className={buttonClass(done ? "jade" : "outline", "sm")}
               >
-                {done ? "[ VIEW POSTMORTEM ]" : "[ MULAI RUWATAN ]"}
+                {done ? "[ VIEW POSTMORTEM ]" : "[ BEGIN RUWATAN ]"}
               </Link>
             </li>
           );

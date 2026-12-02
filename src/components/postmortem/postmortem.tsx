@@ -32,7 +32,7 @@ export function Postmortem({ mission }: { mission: MissionDefinition }) {
           The postmortem opens after both Ruwatan gates pass for this curse.
         </p>
         <Link href={`/mission/${mission.id}`} className={buttonClass("crimson")}>
-          [ MULAI RUWATAN ]
+          [ BEGIN RUWATAN ]
         </Link>
       </main>
     );

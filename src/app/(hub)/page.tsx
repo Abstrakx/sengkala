@@ -43,10 +43,10 @@ export default function LorePage() {
           </h1>
           <p className="mt-5 max-w-[820px] text-sm leading-6 text-parchment">{HERO.body}</p>
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/primbon" className={`${buttonClass("brass")} h-[52px] min-w-[280px] text-sm`}>
+            <Link href="/primbon" className={`${buttonClass("brass")} h-[52px] min-w-[260px] text-sm`}>
               [ ENTER KITAB PRIMBON ]
             </Link>
-            <Link href="/mission/tuyul" className={`${buttonClass("crimson")} h-[52px] min-w-[270px] text-sm`}>
+            <Link href="/mission/tuyul" className={`${buttonClass("outline")} h-[52px] min-w-[240px] text-sm`}>
               [ PLAY BAB 01: TUYUL ]
             </Link>
           </div>
@@ -142,7 +142,7 @@ export default function LorePage() {
           <Link href="/primbon" className={`${buttonClass("brass")} h-[52px] min-w-[240px] text-sm`}>
             [ OPEN KITAB PRIMBON ]
           </Link>
-          <Link href="/summon" className={`${buttonClass("outline")} h-[52px] min-w-[220px] text-sm`}>
+          <Link href="/summon" className={`${buttonClass("ghost")} h-[52px] min-w-[220px] text-sm`}>
             [ TRY SUMMON MODE ]
           </Link>
         </div>
