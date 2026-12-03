@@ -54,8 +54,11 @@ export function Postmortem({ mission }: { mission: MissionDefinition }) {
 
       <div className="grid flex-1 grid-cols-1 gap-6 p-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
         <section className="flex flex-col items-center border-2 border-jade bg-jade-wash/40 p-6">
-          <Sprite src="/sprites/ruwatan-seal.jpg" alt="Ruwatan seal" size={160} />
-          <p className="mt-3 font-mono text-[11px] font-bold tracking-[0.12em] text-jade-light">
+          <Sprite src="/gif/ruwatan-success.gif" alt="Ruwatan seal cleansed" size={160} />
+          <p lang="jv-Java" className="mt-3 font-javanese text-base tracking-[0.08em] text-jade-light">
+            ꦫꦲꦪꦸ
+          </p>
+          <p className="mt-1 font-mono text-[11px] font-bold tracking-[0.12em] text-jade-light">
             RUWATAN COMPLETE | BOTH GATES PASSED
           </p>
           <h1 className="mt-1 font-mono text-2xl font-bold">{mission.id.toUpperCase()} BANISHED</h1>
