@@ -17,8 +17,10 @@ import { sanitizeUpstreamError } from '../summon/sanitizeError';
 
 /** Batas panjang kode (Req 6.4). */
 export const MAX_CODE_CHARS = 20000;
-/** Batas waktu panggilan LLM (Req 8.3). */
-export const LLM_TIMEOUT_MS = 8000;
+/** Batas waktu panggilan LLM (25 detik agar model reasoning/antrean tidak cepat kena client_cancelled). */
+export const LLM_TIMEOUT_MS = 25000;
+/** Batas token output agar hint Socratic tetap singkat dan responsif. */
+export const LLM_MAX_TOKENS = 350;
 
 export interface MentorEnv {
   LLM_BASE_URL?: string;
@@ -148,7 +150,12 @@ export async function handleMentorRequest(
     const res = await doFetch(`${baseUrl.replace(/\/+$/, '')}/chat/completions`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({ model, messages: buildMessages(validated.value), temperature: 0.3 }),
+      body: JSON.stringify({
+        model,
+        messages: buildMessages(validated.value),
+        temperature: 0.3,
+        max_tokens: LLM_MAX_TOKENS,
+      }),
       signal: controller.signal,
     });
     if (!res.ok) return fallback(curse, hintLevel);
